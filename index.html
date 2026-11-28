@@ -54,11 +54,11 @@ section{padding:84px 30px;text-align:center}
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 34px;color:#FBF4E2;overflow:hidden;background:#3a3826}
 .hero-bg{position:absolute;inset:0;background:#3a3826 url('assets/1.jpg') center/cover no-repeat;animation:kb 26s ease-in-out infinite alternate}
 @keyframes kb{to{transform:scale(1.14)}}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(30,27,14,.55),rgba(30,27,14,.2) 70%),linear-gradient(rgba(30,27,14,.4),rgba(30,27,14,.05) 40%,rgba(30,27,14,.75))}
+.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(30,27,14,.4),rgba(30,27,14,.1) 75%),linear-gradient(rgba(30,27,14,.35),rgba(30,27,14,0) 38%,rgba(30,27,14,.7))}
 .hero::after{content:"";position:absolute;inset:16px;border:1px solid rgba(226,201,140,.65);pointer-events:none;opacity:0;transition:opacity 2s 1s}
 .hero.go::after{opacity:1}
-.hero>*{position:relative}
-.hero .pre{font-style:italic;font-size:1.5rem;letter-spacing:.08em;max-width:20ch}
+.hero>*:not(.hero-bg){position:relative}
+.hero .pre{font-style:italic;font-size:1.5rem;letter-spacing:.08em;max-width:24ch}
 .hero .nos{font-family:var(--script);font-size:3.6rem;line-height:1;margin:22px 0 6px;color:var(--gold-l)}
 .hero h1{font-weight:400;line-height:.95;text-shadow:0 3px 22px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center}
 .hero h1 .n{font-family:var(--script);font-size:clamp(5.4rem,24vw,8.6rem);display:block}
@@ -69,8 +69,8 @@ section{padding:84px 30px;text-align:center}
 .hero .i{opacity:0}
 .hero.go .i{animation:rise 1.5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
 @keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.hero.go .wipe{animation:wipe 2.4s cubic-bezier(.4,.1,.2,1) both;animation-delay:var(--d)}
-@keyframes wipe{from{opacity:1;clip-path:inset(-30% 100% -30% -5%)}to{opacity:1;clip-path:inset(-30% -10% -30% -5%)}}
+.hero.go .ap{animation:appear 2.4s ease both;animation-delay:var(--d)}
+@keyframes appear{from{opacity:0;transform:scale(.93);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
 
 /* TIPOGRAFÍA */
 h2{font-family:var(--script);font-weight:400;font-size:3.9rem;line-height:1.15;background:linear-gradient(100deg,var(--olive-d) 35%,#C7A25B 50%,var(--olive-d) 65%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 7s linear infinite}
@@ -177,9 +177,9 @@ img[data-a].v{filter:drop-shadow(0 14px 18px rgba(60,45,20,.22))}
     <p class="pre i" style="--d:.3s">Con la bendición de Dios y nuestras familias</p>
     <p class="nos i" style="--d:1s">Nos casamos</p>
     <h1>
-      <span class="n wipe" style="--d:1.6s">Ulises</span>
+      <span class="n i ap" style="--d:1.6s">Ulises</span>
       <span class="amp i" style="--d:2.8s">&amp;</span>
-      <span class="n wipe" style="--d:3.1s">Mayte</span>
+      <span class="n i ap" style="--d:3.1s">Mayte</span>
     </h1>
     <p class="fecha i" style="--d:4.4s">27 · 12 · 2026</p>
     <div class="cue"></div>
