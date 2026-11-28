@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boda de Ulises y Mayte · 27 de diciembre de 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F8F1E2;--gold:#B08D4F;--gold-l:#E2C98C;--gold-d:#8C6B32;--olive:#6C6C3B;--olive-d:#444424;--ink:#34321F;
+--script:'Pinyon Script',cursive;--serif:'Cormorant Garamond',Georgia,serif;
+--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .22  0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#D6C7A8 var(--grain);color:var(--ink);font-family:var(--serif);font-size:1.45rem;line-height:1.55;overflow-x:hidden;text-align:center}
+img{display:block;max-width:100%;height:auto}
+
+/* ---------- SOBRE ---------- */
+#envelope-screen{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#2c2a1c url('assets/1.jpg') center/cover;transition:opacity 1.2s ease}
+#envelope-screen::before{content:"";position:absolute;inset:0;background:rgba(40,36,20,.6)}
+.env{position:relative;z-index:2;width:min(340px,84vw);aspect-ratio:3/2;cursor:pointer;perspective:900px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.5));animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.env-back{position:absolute;inset:0;background:#E3D4B3 var(--grain);border-radius:3px}
+.env-card{position:absolute;left:7%;right:7%;top:8%;bottom:8%;background:var(--paper) var(--grain);display:flex;align-items:center;justify-content:center;font-family:var(--script);font-size:2rem;color:var(--olive-d);transition:transform 1s .25s ease}
+.env-front{position:absolute;inset:0;background:#EADCBC var(--grain);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);z-index:3}
+.env-flap{position:absolute;inset:0 0 auto 0;height:58%;background:#E6D6B3 var(--grain);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;z-index:4}
+.seal{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-20px 0 0 -34px;border-radius:50%;z-index:5;display:flex;align-items:center;justify-content:center;font-family:var(--script);font-size:1.8rem;color:#EBDCAA;background:radial-gradient(circle at 35% 30%,#8e8e54,#575729 70%);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 0 4px rgba(233,217,168,.25);animation:pulse 2.2s ease-in-out infinite;transition:opacity .4s}
+@keyframes pulse{50%{box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 0 4px rgba(233,217,168,.25),0 0 22px 6px rgba(226,201,140,.65)}}
+.env.open .env-flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0}
+.env.open .env-card{transform:translateY(-38%)}
+.env-hint{position:relative;z-index:2;margin-top:36px;color:#F6ECD0;font-style:italic;font-size:1.5rem;letter-spacing:.08em}
+#audio-btn{position:fixed;right:18px;bottom:18px;z-index:9000;display:none;width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:var(--paper);color:var(--olive-d);cursor:pointer;font-size:1.3rem;box-shadow:0 4px 14px rgba(0,0,0,.25);align-items:center;justify-content:center}
+#fx{position:fixed;inset:0;z-index:8500;pointer-events:none}
+
+/* ---------- HOJA ---------- */
+#invitation{visibility:hidden;opacity:0;transition:opacity 1.6s ease}
+.sheet{max-width:620px;margin:0 auto;background:var(--paper) var(--grain);box-shadow:0 0 70px rgba(60,45,20,.4);overflow:hidden}
+section{padding:84px 30px;text-align:center}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 34px;color:#FBF4E2;overflow:hidden;background:#3a3826}
+.hero-bg{position:absolute;inset:0;background:#3a3826 url('assets/1.jpg') center/cover no-repeat;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.14)}}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(30,27,14,.55),rgba(30,27,14,.2) 70%),linear-gradient(rgba(30,27,14,.4),rgba(30,27,14,.05) 40%,rgba(30,27,14,.75))}
+.hero::after{content:"";position:absolute;inset:16px;border:1px solid rgba(226,201,140,.65);pointer-events:none;opacity:0;transition:opacity 2s 1s}
+.hero.go::after{opacity:1}
+.hero>*{position:relative}
+.hero .pre{font-style:italic;font-size:1.5rem;letter-spacing:.08em;max-width:20ch}
+.hero .nos{font-family:var(--script);font-size:3.6rem;line-height:1;margin:22px 0 6px;color:var(--gold-l)}
+.hero h1{font-weight:400;line-height:.95;text-shadow:0 3px 22px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center}
+.hero h1 .n{font-family:var(--script);font-size:clamp(5.4rem,24vw,8.6rem);display:block}
+.hero h1 .amp{font-family:var(--serif);font-style:italic;font-size:3rem;color:var(--gold-l);margin:4px 0 0}
+.hero .fecha{margin-top:34px;font-size:1.9rem;letter-spacing:.32em;padding:10px 0 10px .32em;border-top:1px solid var(--gold-l);border-bottom:1px solid var(--gold-l)}
+.cue{position:absolute!important;bottom:34px;left:50%;width:1px;height:46px;background:linear-gradient(var(--gold-l),transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero .i{opacity:0}
+.hero.go .i{animation:rise 1.5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+@keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.hero.go .wipe{animation:wipe 2.4s cubic-bezier(.4,.1,.2,1) both;animation-delay:var(--d)}
+@keyframes wipe{from{opacity:1;clip-path:inset(-30% 100% -30% -5%)}to{opacity:1;clip-path:inset(-30% -10% -30% -5%)}}
+
+/* TIPOGRAFÍA */
+h2{font-family:var(--script);font-weight:400;font-size:3.9rem;line-height:1.15;background:linear-gradient(100deg,var(--olive-d) 35%,#C7A25B 50%,var(--olive-d) 65%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 7s linear infinite}
+@keyframes sh{to{background-position:-60% 0}}
+.lbl{font-style:italic;color:var(--gold-d);font-size:1.5rem;letter-spacing:.05em}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:24px auto;width:72%}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:var(--gold);transform:scaleX(0);transition:transform 1.4s .3s ease}
+.orn::before{transform-origin:right}.orn::after{transform-origin:left}
+.orn.v::before,.orn.v::after{transform:scaleX(1)}
+.orn b{width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.names{font-family:var(--script);font-size:2.6rem;line-height:1.3}
+.names small{display:block;font-family:var(--serif);font-size:1.35rem;font-style:italic;color:var(--gold-d);margin:26px 0 4px}
+.lead{max-width:30ch;margin:0 auto;font-style:italic}
+.big{font-size:2.5rem;font-weight:500;color:var(--olive-d);margin-top:6px}
+
+/* FOTOS (completas, sin marco) */
+.ph{width:100%;filter:drop-shadow(0 14px 18px rgba(60,45,20,.22))}
+.ph.m{width:88%;margin:14px auto}
+.t1{rotate:-1.3deg}.t2{rotate:1.3deg}
+
+.pad{display:grid;gap:26px;margin-top:30px}
+.pad em{display:block;color:var(--gold-d);font-size:1.3rem;letter-spacing:.1em}
+.pad div{font-size:1.5rem;line-height:1.35}
+
+/* CALENDARIO */
+.cal{max-width:380px;margin:30px auto 0}
+.cal h3{font-weight:500;font-size:1.8rem;letter-spacing:.24em;color:var(--olive-d);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;font-size:1.4rem}
+.grid .h{font-style:italic;color:var(--gold-d);font-size:1.2rem}
+.grid span{padding:6px 0;position:relative}
+.grid .on{color:var(--olive-d);font-weight:700}
+.grid .on svg{position:absolute;left:50%;top:50%;width:64px;height:54px;margin:-27px 0 0 -32px;overflow:visible;pointer-events:none}
+.grid .on ellipse{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s 1s ease}
+.cal.v .on ellipse{stroke-dashoffset:0}
+.count{display:flex;justify-content:center;margin:44px 0 8px}
+.count div{padding:0 16px;border-left:1px solid var(--gold)}
+.count div:first-child{border:0}
+.count b{display:block;font-weight:500;font-size:3.3rem;line-height:1;color:var(--olive-d)}
+.count span{font-style:italic;font-size:1.2rem;color:var(--gold-d)}
+
+.btn{position:relative;overflow:hidden;display:inline-block;margin-top:26px;padding:15px 34px;border:1px solid var(--olive-d);background:transparent;color:var(--olive-d);font:italic 500 1.45rem var(--serif);letter-spacing:.05em;text-decoration:none;cursor:pointer;transition:.3s}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(226,201,140,.55),transparent);transform:skewX(-20deg);animation:glint 4.5s ease-in-out infinite}
+@keyframes glint{0%,60%{left:-80%}100%{left:140%}}
+.btn:hover{background:var(--olive-d);color:var(--paper)}
+.btn.solid{background:var(--olive);color:#F8F1E2;border-color:var(--olive)}
+.btn.solid:hover{background:var(--olive-d)}
+
+.map{margin:30px 6px 0;filter:sepia(.4) saturate(.75) contrast(.95);outline:1px solid rgba(176,141,79,.55);outline-offset:7px}
+.map iframe{display:block;width:100%;height:290px;border:0}
+
+/* ITINERARIO */
+.line{max-width:420px;margin:30px auto 0;text-align:left;position:relative}
+.line::before{content:"";position:absolute;left:122px;top:12px;bottom:12px;width:1px;background:var(--gold);transform:scaleY(0);transform-origin:top;transition:transform 2.4s ease}
+.line.v::before{transform:scaleY(1)}
+.line div{position:relative;display:flex;gap:38px;padding:12px 0;align-items:baseline}
+.line time{width:96px;text-align:right;font-style:italic;color:var(--gold-d);flex:none}
+.line div::after{content:"";position:absolute;left:118px;top:25px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--gold)}
+
+/* FORM */
+.rsvp{max-width:400px;margin:28px auto 0;text-align:left}
+.rsvp label{display:block;font-style:italic;color:var(--gold-d);margin-top:20px;font-size:1.3rem}
+.rsvp input,.rsvp select{width:100%;padding:9px 2px;background:transparent;border:0;border-bottom:1px solid var(--gold);font:1.4rem var(--serif);color:var(--ink);outline:none;border-radius:0}
+.rsvp input:focus,.rsvp select:focus{border-color:var(--olive-d)}
+.rsvp .btn{width:100%;margin-top:32px}
+.end h2{font-size:5rem}
+footer{font-style:italic;font-size:1.05rem;color:var(--gold-d);padding-bottom:34px}
+
+/* ENTRADAS */
+[data-a]{opacity:0;transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s ease;transition-delay:var(--d,0s)}
+[data-a=up]{transform:translateY(36px);filter:blur(6px)}
+[data-a=photo]{transform:scale(1.07) translateY(34px);filter:blur(10px) drop-shadow(0 14px 18px rgba(60,45,20,.22))}
+[data-a].v{opacity:1;transform:none;filter:none}
+img[data-a].v{filter:drop-shadow(0 14px 18px rgba(60,45,20,.22))}
+.orn[data-a]{transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){[data-a],.hero .i{opacity:1!important;transform:none!important;filter:none!important;transition:none;animation:none!important}.hero-bg,h2,.btn::after,.env,.seal{animation:none}}
+@media (min-width:700px){body{padding:30px 0}}
+</style>
+</head>
+<body>
+
+<audio id="bg-audio" loop><source src="assets/song.mp3" type="audio/mpeg"></audio>
+<canvas id="fx"></canvas>
+
+<div id="envelope-screen">
+  <div class="env" onclick="openInvitation()" id="env" role="button" tabindex="0" aria-label="Abrir invitación">
+    <div class="env-back"></div>
+    <div class="env-card">Ulises &amp; Mayte</div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="seal">U&amp;M</div>
+  </div>
+  <p class="env-hint">Toca el sello para abrir</p>
+</div>
+
+<button id="audio-btn" onclick="toggleAudio()" aria-label="Música">♪</button>
+
+<div id="invitation"><div class="sheet">
+
+  <header class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <p class="pre i" style="--d:.3s">Con la bendición de Dios y nuestras familias</p>
+    <p class="nos i" style="--d:1s">Nos casamos</p>
+    <h1>
+      <span class="n wipe" style="--d:1.6s">Ulises</span>
+      <span class="amp i" style="--d:2.8s">&amp;</span>
+      <span class="n wipe" style="--d:3.1s">Mayte</span>
+    </h1>
+    <p class="fecha i" style="--d:4.4s">27 · 12 · 2026</p>
+    <div class="cue"></div>
+  </header>
+
+  <section>
+    <p class="lbl">Con inmensa alegría</p>
+    <div class="orn"><b></b></div>
+    <p class="lead">te invitamos a compartir con nosotros el día más importante de nuestras vidas.</p>
+  </section>
+  <img src="assets/2.jpg" alt="Ulises y Mayte" class="ph m t1">
+
+  <section>
+    <h2>Nuestros padres</h2>
+    <div class="orn"><b></b></div>
+    <div class="names">
+      <small>Padres de la novia</small>Lázaro Castro Valenzuela<br>Ma. Teresa Vicuña Gamboa
+      <small>Padres del novio</small>Gabriel Cabrera Muñóz<br>Sandra Araceli Tinoco Ponce
+    </div>
+  </section>
+
+  <img src="assets/3.jpg" alt="Ulises y Mayte" class="ph">
+
+  <section>
+    <h2>Nuestros padrinos</h2>
+    <div class="orn"><b></b></div>
+    <div class="pad">
+      <div><em>Anillos</em>José Vicuña y Gabriela Martínez</div>
+      <div><em>Arras</em>Cipriano Vicuña y Rita Huerta</div>
+      <div><em>Lazo</em>Lucia Vicuña y Fermín Fierro</div>
+      <div><em>Velación</em>Alberto Samaniego y Erika Almaraz</div>
+    </div>
+  </section>
+
+  <img src="assets/4.jpg" alt="Ulises y Mayte" class="ph m t2">
+
+  <section>
+    <p class="lbl">Reserva la fecha</p>
+    <h2>Domingo 27 de diciembre</h2>
+    <div class="cal">
+      <h3>DICIEMBRE 2026</h3>
+      <div class="grid">
+        <span class="h">D</span><span class="h">L</span><span class="h">M</span><span class="h">M</span><span class="h">J</span><span class="h">V</span><span class="h">S</span>
+        <span></span><span></span>
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+        <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+        <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+        <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+        <span class="on">27<svg viewBox="0 0 64 54"><ellipse cx="32" cy="27" rx="29" ry="23" pathLength="1" transform="rotate(-8 32 27)"/></svg></span><span>28</span><span>29</span><span>30</span><span>31</span>
+      </div>
+    </div>
+    <div class="count" id="countdown">
+      <div><b id="d">00</b><span>días</span></div>
+      <div><b id="h">00</b><span>horas</span></div>
+      <div><b id="m">00</b><span>minutos</span></div>
+      <div><b id="s">00</b><span>segundos</span></div>
+    </div>
+    <button class="btn" onclick="downloadICS()">Agregar a mi calendario</button>
+  </section>
+
+  <img src="assets/5.jpg" alt="Ulises y Mayte" class="ph">
+
+  <section>
+    <p class="lbl">Ceremonia religiosa</p>
+    <h2>Parroquia y Santuario del Divino Niño</h2>
+    <div class="orn"><b></b></div>
+    <p class="big">5:00 p.m.</p>
+    <div class="map"><iframe src="https://www.google.com/maps?q=Parroquia+y+Santuario+del+Divino+Ni%C3%B1o&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Mapa de la ceremonia"></iframe></div>
+    <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/Yo2hM1zwN7G3rjb38?g_st=ic">Abrir en Google Maps</a>
+  </section>
+
+  <img src="assets/6.jpg" alt="Ulises y Mayte" class="ph m t1">
+
+  <section>
+    <p class="lbl">Recepción y celebración civil</p>
+    <h2>Villa Valentina</h2>
+    <div class="orn"><b></b></div>
+    <p class="big">8:00 p.m.</p>
+    <div class="map"><iframe src="https://www.google.com/maps?q=Villa+Valentina&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Mapa de la recepción"></iframe></div>
+    <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/U4pwyeis5qN22isU8?g_st=ic">Abrir en Google Maps</a>
+  </section>
+
+  <img src="assets/7.jpg" alt="Ulises y Mayte" class="ph">
+
+  <section>
+    <h2>Itinerario</h2>
+    <div class="orn"><b></b></div>
+    <div class="line">
+      <div><time>5:00 pm</time><span>Santa Misa</span></div>
+      <div><time>8:00 pm</time><span>Recepción</span></div>
+      <div><time>8:15 pm</time><span>Entrada de novios</span></div>
+      <div><time>8:30 pm</time><span>Civil y banquete</span></div>
+      <div><time>12:00 am</time><span>Brindis</span></div>
+      <div><time>2:00 am</time><span>Fin del evento</span></div>
+    </div>
+  </section>
+
+  <img src="assets/8.jpg" alt="Ulises y Mayte" class="ph m t2">
+
+  <section>
+    <h2>Código de vestimenta</h2>
+    <div class="orn"><b></b></div>
+    <p class="lead">El blanco es el único color reservado. Todos los demás tonos son bienvenidos.</p>
+    <h2 style="margin-top:70px">Mesa de regalos</h2>
+    <div class="orn"><b></b></div>
+    <p class="lead">Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, aquí encontrarás nuestra mesa.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.amazon.com.mx/wedding/guest-view/2DPCFSJDI9XIV">Ver mesa de regalos</a>
+  </section>
+
+  <img src="assets/9.jpg" alt="Ulises y Mayte" class="ph">
+
+  <section>
+    <h2>Confirma tu asistencia</h2>
+    <div class="orn"><b></b></div>
+    <p class="lead">Te pedimos confirmar a más tardar el<br><b style="font-weight:600;color:var(--olive-d)">20 de diciembre de 2026</b></p>
+    <form class="rsvp" onsubmit="return false">
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" autocomplete="name">
+      <label for="pases">Número de personas</label>
+      <input type="text" id="pases" inputmode="numeric">
+      <label for="asiste">¿Nos acompañas?</label>
+      <select id="asiste">
+        <option value="">Selecciona una opción</option>
+        <option>Sí, ahí estaré</option>
+        <option>No podré asistir</option>
+      </select>
+      <button type="button" class="btn solid" onclick="sendRSVP()">Confirmar por WhatsApp</button>
+    </form>
+  </section>
+
+  <img src="assets/10.jpg" alt="Ulises y Mayte" class="ph">
+  <section class="end">
+    <h2>Gracias</h2>
+    <div class="orn"><b></b></div>
+    <p class="lead">Nos hará muy felices celebrar este día contigo.</p>
+    <p class="names" style="margin-top:26px">Ulises &amp; Mayte</p>
+  </section>
+  <footer>Invitación digital por Invytia</footer>
+
+</div></div>
+
+<script>
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const audio=document.getElementById('bg-audio'),abtn=document.getElementById('audio-btn');
+let opened=false;
+
+/* partículas doradas */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+function amb(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:-(.2+Math.random()*.5),r:1+Math.random()*2.2,ph:Math.random()*6,b:0}}
+function burst(){for(let i=0;i<70;i++){const a=Math.random()*6.28,s=2+Math.random()*6;P.push({x:W/2,y:H/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,r:1.5+Math.random()*2.5,life:1,b:1})}}
+function loop(t){
+  cx.clearRect(0,0,W,H);
+  P=P.filter(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.b){p.vy+=.07;p.vx*=.985;p.life-=.012;if(p.life<=0)return false;cx.globalAlpha=p.life}
+    else{if(p.y<-10){p.y=H+10;p.x=Math.random()*W}cx.globalAlpha=.3+.4*Math.sin(t/700+p.ph)}
+    cx.fillStyle='#E0BE6A';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();return true});
+  requestAnimationFrame(loop)}
+if(!RM){for(let i=0;i<(innerWidth<600?16:30);i++)P.push(amb());requestAnimationFrame(loop)}
+
+function openInvitation(){
+  if(opened)return;opened=true;
+  document.getElementById('env').classList.add('open');
+  audio.play().then(()=>abtn.textContent='❚❚').catch(()=>{});
+  setTimeout(()=>{
+    const e=document.getElementById('envelope-screen'),c=document.getElementById('invitation');
+    e.style.opacity='0';c.style.visibility='visible';c.style.opacity='1';abtn.style.display='flex';
+    document.getElementById('hero').classList.add('go');
+    if(!RM)burst();
+    setTimeout(()=>e.style.display='none',1200);
+  },1300);
+}
+document.getElementById('env').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openInvitation()});
+function toggleAudio(){if(audio.paused){audio.play();abtn.textContent='❚❚'}else{audio.pause();abtn.textContent='♪'}}
+
+/* entradas al hacer scroll */
+document.querySelectorAll('section').forEach(s=>[...s.children].forEach((el,i)=>{el.dataset.a='up';el.style.setProperty('--d',(i*.16)+'s')}));
+document.querySelectorAll('.line>div,.pad>div').forEach((el,i)=>{el.dataset.a='up';el.style.setProperty('--d',(i*.18)+'s')});
+document.querySelectorAll('img.ph').forEach(el=>el.dataset.a='photo');
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('[data-a]').forEach(el=>io.observe(el));
+
+/* cuenta atrás */
+const target=new Date(2026,11,27,17,0,0).getTime(),p2=n=>String(n).padStart(2,'0');
+function tick(){
+  const t=target-Date.now();
+  if(t<=0){document.getElementById('countdown').innerHTML='<div style="border:0"><b style="font-size:2.4rem">¡Hoy es el gran día!</b></div>';return}
+  d.textContent=p2(Math.floor(t/864e5));h.textContent=p2(Math.floor(t%864e5/36e5));
+  m.textContent=p2(Math.floor(t%36e5/6e4));s.textContent=p2(Math.floor(t%6e4/1e3));
+}
+tick();setInterval(tick,1000);
+
+function sendRSVP(){
+  const n=nombre.value.trim(),q=pases.value.trim(),a=asiste.value;
+  if(!n||!a){alert('Por favor escribe tu nombre y selecciona si nos acompañas.');return}
+  const msg=`Hola, soy *${n}*.\nQuiero confirmar mi respuesta a la boda de Ulises y Mayte:\n*${a}*`+(q?`\nPersonas: ${q}`:'');
+  window.open(`https://wa.me/528712611769?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function downloadICS(){
+  const ics=`BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Boda Ulises y Mayte//ES\nBEGIN:VEVENT\nDTSTART:20261227T170000\nDTEND:20261228T020000\nSUMMARY:Boda de Ulises y Mayte\nLOCATION:Parroquia y Santuario del Divino Niño\nDESCRIPTION:Misa 5:00 pm. Recepción en Villa Valentina 8:00 pm.\nEND:VEVENT\nEND:VCALENDAR`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+  a.download='Boda_Ulises_y_Mayte.ics';document.body.appendChild(a);a.click();a.remove();
+}
+</script>
+</body>
+</html>
