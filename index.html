@@ -87,13 +87,14 @@ h2{font-family:var(--script);font-weight:400;font-size:3.9rem;line-height:1.15;b
 .sub{font-family:var(--script);font-size:3.2rem;line-height:1.2;color:var(--gold-d)}
 .big{font-size:2.5rem;font-weight:500;color:var(--olive-d);margin-top:6px}
 
+/* CITA BÍBLICA */
+.verse{max-width:32ch;margin:0 auto;font-style:italic;font-size:1.55rem;line-height:1.6;color:var(--olive-d)}
+.verse + .verse{margin-top:18px}
+.cite{margin-top:26px;font-style:italic;font-weight:600;font-size:1.4rem;letter-spacing:.12em;color:var(--gold-d)}
+
 /* FOTOS (completas, sin marco) */
 .ph{width:100%;filter:drop-shadow(0 14px 18px rgba(60,45,20,.22))}
 .ph.m{width:88%;margin:14px auto}
-
-.pad{display:grid;gap:26px;margin-top:30px}
-.pad em{display:block;color:var(--gold-d);font-size:1.3rem;letter-spacing:.1em}
-.pad div{font-size:1.5rem;line-height:1.35}
 
 /* CALENDARIO */
 .cal{max-width:380px;margin:30px auto 0}
@@ -205,14 +206,11 @@ img[data-a].v{filter:drop-shadow(0 14px 18px rgba(60,45,20,.22))}
   <img src="assets/3.jpg" alt="Ulises y Mayte" class="ph">
 
   <section>
-    <h2>Nuestros padrinos</h2>
     <div class="orn"><b></b></div>
-    <div class="pad">
-      <div><em>Anillos</em>José Vicuña y Gabriela Martínez</div>
-      <div><em>Arras</em>Cipriano Vicuña y Rita Huerta</div>
-      <div><em>Lazo</em>Lucia Vicuña y Fermín Fierro</div>
-      <div><em>Velación</em>Alberto Samaniego y Erika Almaraz</div>
-    </div>
+    <p class="verse">«No me pidas que te deje; ni me ruegues que te abandone. Adonde tú vayas iré, y donde tú vivas viviré. Tu pueblo será mi pueblo y tu Dios será mi Dios.</p>
+    <p class="verse">Donde tú mueras moriré, y allí mismo seré enterrada. Que Dios me castigue si te abandono, pues nada podrá separarnos; ¡nada, ni siquiera la muerte!»</p>
+    <p class="cite">Rut 1:16-17</p>
+    <div class="orn"><b></b></div>
   </section>
 
   <img src="assets/4.jpg" alt="Ulises y Mayte" class="ph m">
@@ -363,7 +361,7 @@ function toggleAudio(){if(audio.paused){audio.play();abtn.textContent='❚❚'}e
 
 /* entradas al hacer scroll */
 document.querySelectorAll('section').forEach(s=>[...s.children].forEach((el,i)=>{el.dataset.a='up';el.style.setProperty('--d',(i*.16)+'s')}));
-document.querySelectorAll('.line>div,.pad>div').forEach((el,i)=>{el.dataset.a='up';el.style.setProperty('--d',(i*.18)+'s')});
+document.querySelectorAll('.line>div').forEach((el,i)=>{el.dataset.a='up';el.style.setProperty('--d',(i*.18)+'s')});
 document.querySelectorAll('img.ph').forEach(el=>el.dataset.a='photo');
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('[data-a]').forEach(el=>io.observe(el));
